@@ -1,0 +1,4 @@
+campaign_id,ad_id,impressions,clicks,conversions,spend,revenue,ctr,conversion_rate,cpa,roas
+C1,A1,10000,450,25,500,2500,0.045,0.055556,20,5
+C1,A2,9000,300,10,400,700,0.033333,0.033333,40,1.75
+C2,A3,15000,700,60,1000,4500,0.046667,0.085714,16.666667,4.5
