@@ -6,9 +6,5 @@ import pandas as pd
 
 df = pd.read_csv("data/marketing_requests.csv")
 
-print("COLUMNS:")
-for col in df.columns:
-    print(col)
-
-print("\nFIRST ROW:")
-print(df.iloc[0])
+print(df.columns.tolist())
+print(df.head())
