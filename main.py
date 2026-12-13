@@ -1,40 +1,45 @@
 # main.py
 
-for request in marketing_requests:
+def process_marketing_requests(marketing_requests, retriever, analyzer, optimizer, recommender, evaluator):
+    output = []
 
-    brief = get_client_brief(request)
+    for request in marketing_requests:
 
-    campaigns = retriever.get_client_campaigns(
-        brief["client_id"]
-    )
+        brief = request
 
-    analyses = []
-
-    for campaign in campaigns:
-
-        analyses.append(
-            analyzer.analyse_campaign(
-                campaign
-            )
+        campaigns = retriever.get_client_campaigns(
+            brief["client_id"]
         )
 
-    allocation = optimizer.optimise(
-        analyses,
-        brief["budget"]
-    )
+        analyses = []
 
-    recommendation = recommender.create_plan(
-        brief,
-        analyses,
-        allocation,
-        creative_insights
-    )
+        for campaign in campaigns:
 
-    evaluator.validate_plan(
-        recommendation,
-        brief
-    )
+            analyses.append(
+                analyzer.analyse_campaign(
+                    campaign
+                )
+            )
 
-    output.append(
-        recommendation
-    )
+        allocation = optimizer.optimise(
+            analyses,
+            brief["budget"]
+        )
+
+        creative_insights = brief.get("creative_insights", [])
+
+        recommendation = recommender.create_plan(
+            brief,
+            analyses,
+            allocation,
+            creative_insights
+        )
+
+        evaluator.validate_plan(
+            recommendation,
+            brief
+        )
+
+        output.append(recommendation)
+
+    return output
