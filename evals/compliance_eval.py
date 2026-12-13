@@ -1,0 +1,1 @@
+assert return_rate <= threshold
