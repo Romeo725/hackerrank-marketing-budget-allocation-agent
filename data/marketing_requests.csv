@@ -1,1 +1,4 @@
-
+campaign_id,ad_id,impressions,clicks,conversions,spend,revenue
+C1,A1,10000,450,25,500,2500
+C1,A2,9000,300,10,400,700
+C2,A3,15000,700,60,1000,4500
